@@ -1,0 +1,12 @@
+{
+  "info": {"name": "Data Access Control API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key":"baseUrl","value":"http://localhost:8080"},{"key":"token","value":""},{"key":"userId","value":""},{"key":"datasetId","value":""}],
+  "item": [
+    {"name":"Register USER","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/api/auth/register","body":{"mode":"raw","raw":"{\n  \"name\": \"Sample User\",\n  \"email\": \"user@example.com\",\n  \"password\": \"UserPass123!\"\n}"}}},
+    {"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/api/auth/login","body":{"mode":"raw","raw":"{\n  \"email\": \"admin@example.com\",\n  \"password\": \"ReplaceThisAdminPassword123!\"\n}"}}},
+    {"name":"Create dataset (ADMIN)","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/api/datasets","body":{"mode":"raw","raw":"{\n  \"name\": \"Customer Records\",\n  \"description\": \"Customer profile data\",\n  \"source\": \"crm\"\n}"}}},
+    {"name":"List visible datasets","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/datasets"}},
+    {"name":"Assign access (ADMIN)","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/api/access/assign","body":{"mode":"raw","raw":"{\n  \"userId\": \"{{userId}}\",\n  \"datasetId\": \"{{datasetId}}\"\n}"}}},
+    {"name":"View all access mappings (ADMIN)","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/access"}}
+  ]
+}
