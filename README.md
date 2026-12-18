@@ -2,6 +2,16 @@
 
 A Spring Boot REST API that lets administrators create datasets and assign/revoke dataset access. Users can view only datasets explicitly assigned to them. All users, datasets and access mappings are persisted in MongoDB.
 
+## DataAccessControlManagementSystem-API-URL
+
+
+BACKEND URL : https://github.com/priyabaskar02/DataAccesscontrolManagementSystem-API
+
+
+BACKEND LIVE LINK : https://dataaccesscontrolmanagementsystem-api.onrender.com
+
+
+
 ## Tech stack
 - Java 21, Spring Boot 3.5.7, Maven
 - Spring Security, JWT (JJWT), BCrypt password hashing
@@ -54,13 +64,6 @@ data-access-control-management-api/
 - `datasets`: `name`, `description`, `source`, `createdBy`, `createdAt`, `updatedAt`
 - `access_mappings`: `userId`, `datasetId`, `assignedBy`, `assignedAt`; unique compound index on `(userId, datasetId)`
 
-## Configure and run locally
-
-Requirements: JDK 21, Maven 3.9+, and a MongoDB Atlas cluster or local MongoDB.
-
-1. Extract the ZIP and open the `data-access-control-management-api` folder in VS Code.
-2. Copy `.env.example` to `.env` and fill in your MongoDB URI and secrets.
-3. In PowerShell, set environment variables for the current terminal (replace placeholders):
 
 ```powershell
 $env:MONGODB_URI="mongodb+srv://USERNAME:PASSWORD@CLUSTER/data_access_control_db?retryWrites=true&w=majority"
