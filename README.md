@@ -172,6 +172,14 @@ Assign access:
 }
 ```
 
+Revoke access (DELETE /api/access/revoke, Admin Bearer token):
+```json
+{
+  "userId": "USER_MONGODB_ID",
+  "datasetId": "DATASET_MONGODB_ID"
+}
+
+
 For protected endpoints, click **Authorize** in Swagger and enter `Bearer YOUR_JWT_TOKEN` (or paste the token if Swagger adds the Bearer prefix automatically).
 
 ## Docker
